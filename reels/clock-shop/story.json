@@ -1,0 +1,126 @@
+[
+{
+"say": "Every night, at three oh seven, every clock in this shop stopped. All forty one.",
+"show": "Every night, at *3:07, every clock in this shop *stopped. *All *41.",
+"gap": 0.35
+},
+{
+"say": "The clockmaker had never sold one.",
+"show": "The clockmaker had *never *sold one."
+},
+{
+"say": "He blamed the mice.",
+"show": "He blamed the *mice."
+},
+{
+"say": "But mice can't tell the time.",
+"show": "But *mice *can't tell the time.",
+"gap": 0.3
+},
+{
+"say": "So the policeman hides inside the biggest clock.",
+"show": "So the policeman hides *inside the biggest clock."
+},
+{
+"sfx": "tick",
+"show": "*Tick *Tick *Tick",
+"dur": 1.8
+},
+{
+"say": "Then, at three oh seven, the ceiling opens,",
+"show": "Then, at *3:07, the *ceiling *opens,"
+},
+{
+"say": "and down climbs an old lady, wearing slippers.",
+"show": "and down climbs an *old *lady, wearing *slippers."
+},
+{
+"say": "She stops every clock, one by one.",
+"show": "She *stops every clock, *one *by *one."
+},
+{
+"say": "He jumps out and whispers, Why?",
+"show": "He jumps out and whispers, *Why?",
+"gap": 0.15
+},
+{
+"sfx": "shh",
+"show": "*Shh",
+"dur": 0.75
+},
+{
+"say": "Listen.",
+"show": "*Listen.",
+"gap": 0.8
+},
+{
+"say": "Nothing.",
+"show": "Nothing.",
+"gap": 0.5
+},
+{
+"say": "Then, under the floor,",
+"show": "Then, *under *the *floor,"
+},
+{
+"sfx": "scrape",
+"show": "*Scrape *Scrape",
+"dur": 1.3
+},
+{
+"say": "He pulls back the rug and finds a tunnel.",
+"show": "He pulls back the *rug and finds a *tunnel."
+},
+{
+"say": "It runs straight under the road, to the bank.",
+"show": "It runs straight *under *the *road, to the *bank."
+},
+{
+"say": "And halfway along, sits the clockmaker,",
+"show": "And halfway along, sits the *clockmaker,"
+},
+{
+"say": "digging with a teaspoon.",
+"show": "digging with a *teaspoon.",
+"gap": 0.4
+},
+{
+"say": "You see, digging is loud.",
+"show": "You see, *digging is *loud."
+},
+{
+"say": "But forty one clocks are louder.",
+"show": "But *41 *clocks are *louder."
+},
+{
+"say": "That's why he never sold one.",
+"show": "That's why he *never *sold one.",
+"gap": 0.35
+},
+{
+"say": "He got nine years.",
+"show": "He got *nine *years."
+},
+{
+"say": "She got the shop.",
+"show": "She got the *shop."
+},
+{
+"say": "By Friday, she'd sold all forty one clocks.",
+"show": "By Friday, she'd *sold *all *41 clocks."
+},
+{
+"say": "But she never filled in the tunnel.",
+"show": "But she *never *filled *in the tunnel.",
+"gap": 0.4
+},
+{
+"say": "And every night, at three oh seven,",
+"show": "And every night, at *3:07,"
+},
+{
+"sfx": "scrape",
+"show": "*Scrape *Scrape *Scrape",
+"dur": 2.4
+}
+]
