@@ -6,4 +6,4 @@ This repo is public: do not add private details to those files, and do not commi
 
 # Making reels
 
-To make a new papercraft reel, start from `reels/lighthouse/` and read its README. Keep unposted scripts and videos out of this repo.
+To make a new papercraft reel, start from `reels/clock-shop/` and read its README (`reels/lighthouse/` is the older version). Keep unposted scripts and videos out of this repo.
