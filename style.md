@@ -59,6 +59,46 @@ Use only these 8, with nothing mixed in between. All of them were measured in vi
 - **Contrast:** put Candle and Cream next to Night and Ink.
 - **Daytime garden:** there is no green here. Swap Dusk for the grass green `#5FB61A` (not tested yet).
 
+## The approved candlelight style
+
+The look of the approved test scene, on top of the 8-colour palette above.
+
+### The light
+
+- One candle lights everything. The flame is at 222, 1100 in a 1080 × 1920 room.
+- Every shape is one flat colour. Shadow is the next darker colour of the palette, with a hard edge.
+- Shadow steps: cream → dusk grey → night blue → ink, orange or red → wood brown → night blue, snow blue → night blue. Wood brown goes to night blue here, not to ink as in the table above.
+- Shadow strength: 42% (0% is flat, 100% is full toon shadow).
+- Full light up to 480 from the flame, fading to the dark level at 1050.
+- Dark level: red 44%, green 48%, blue 62%, so the dark turns blue and not grey.
+- Violet is added on the right side, from x = 640 to 1000.
+- Things below y = 1330 get up to 62% less light.
+- The bright spot around the flame is about 62 wide and the warm pool about 300.
+- On wood, the edge between light and dark steps from plank to plank.
+
+### The lines
+
+- Outlines are dark plum ink `#2E1931`, never black, with round corners.
+- Near and important things have outlines 7 to 20 wide, far things 3 to 6, wood grain 1.4 to 2.
+- The side away from the candle has the thicker outline. The candle side can have a thin orange line.
+
+### The movement
+
+- 30 frames per second. The flame never stops moving, and the light of the whole room follows it.
+- Breathing every 3.4 s, blinks of 0.13 s, slow camera move in (zoom 1.18 to 1.32 in 6 s).
+
+### Extra colours
+
+These few are allowed outside the 8:
+
+| Use | Hex |
+|---|---|
+| Forehead | `#B9ABB2` |
+| Shirt stripes | `#B3A9CF` |
+| Sweat drop | `#86AECB` |
+| Dark hat | `#4C3836` |
+| Shine on the hat | `#6E544C` |
+
 ## Video 1: Why Perfect Railroads Don't Work
 
 ### Cuts
