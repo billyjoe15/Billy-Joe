@@ -40,6 +40,25 @@ All three videos are 1080 × 1920 pixels at 30 frames per second. Frame numbers 
 - **Horizon:** most often 34–53% of the way down.
 - **Captions** use the same font, size and place.
 
+### Closed palette, 8 colours
+
+Use only these 8, with nothing mixed in between. All of them were measured in video 3.
+
+| Name | Colour | Use it for | Next darker step |
+|---|---|---|---|
+| Ink | `#2E1931` | all outlines, darkest areas | – |
+| Night | `#352C75` | night sky, large dark areas | Ink |
+| Snow blue | `#3F62F5` | snow and cloth at night | Night |
+| Dusk | `#767093` | far things, soft shade | Night |
+| Wood | `#84472A` | beams, floor, furniture | Ink |
+| Candle | `#DE9C5D` | lit walls, lamps | Wood |
+| Red | `#D03B4C` | one small thing to look at | Wood |
+| Cream | `#F3E1D8` | faces, snow in the light | Dusk |
+
+- **Shadows:** go to the next darker step instead of mixing a new shade.
+- **Contrast:** put Candle and Cream next to Night and Ink.
+- **Daytime garden:** there is no green here. Swap Dusk for the grass green `#5FB61A` (not tested yet).
+
 ## Video 1: Why Perfect Railroads Don't Work
 
 ### Cuts
