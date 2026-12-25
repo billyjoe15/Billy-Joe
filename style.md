@@ -87,6 +87,29 @@ The look of the approved test scene, on top of the 8-colour palette above.
 - 30 frames per second. The flame never stops moving, and the light of the whole room follows it.
 - Breathing every 3.4 s, blinks of 0.13 s, slow camera move in (zoom 1.18 to 1.32 in 6 s).
 
+### Continuous movement
+
+Learned from the motion graphs (speed in every frame) of the three videos below. Speed is in % of the picture width per second.
+
+| | Video 1 | Video 2 | Video 3 | Aim for |
+|---|---|---|---|---|
+| Camera, middle speed | 28 | 12 | 14 | 12–28 |
+| Camera, fastest 1% of frames | 231 | 160 | 175 | 130 or more |
+| Characters and things, middle speed | 43 | 28 | 19 | 19–43 |
+| Camera still (under 2%) | 5% | 14% | 13% | under 14% of the time |
+| Nothing at all moves | 3% | 5% | 4% | never more than 5% of the time |
+
+- **Never park.** Speed rises and falls, but one move flows into the next. Do not start and stop every move with its own ease-in-out.
+- **How:** join the camera positions with straight lines at steady speed, then average over a soft window of 0.4–0.7 s (0.2 s for a fast turn). Let the move carry on past the first and last position, so the camera is already moving at every cut.
+- **Characters never freeze:** they breathe, sway and shift all the time. The head follows the body 0.07 s later, the hat 0.12 s later.
+- **Hits** (a knock, a landing) are a short swing that dies out in 0.3–0.4 s, on top of the flowing move.
+- **Depth:** let near things slide past far things.
+- **Lens:** 44–64° from top to bottom, wide enough to keep two people in a tall picture.
+
+### The stickman build
+
+Round head (0.8 m), small solid body, thin dark arms and legs, about 2 m tall. Real 3D, with the same colours, two-tone shade and ink lines as above.
+
 ### Extra colours
 
 These few are allowed outside the 8:
