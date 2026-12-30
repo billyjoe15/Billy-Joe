@@ -1,0 +1,12 @@
+<meta charset=utf8><title>Blocky moves</title><meta name=viewport content="width=device-width"><style>@font-face{font-family:Fred;src:url(fredoka.woff2);font-weight:300 700}body{margin:0;background:#000;text-align:center}canvas{height:100vh;max-width:100vw;object-fit:contain}h1{position:fixed;bottom:5vh;width:100%;margin:0;color:#fff;font:700 44px Fred;text-shadow:0 0 8px #000,0 0 3px #000}</style><h1></h1>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// demo: plays every pose in move.js for 1.4 s each. Pick one with ?pose=cheer
+import {THREE} from './kit.js';import {avatar,light,DAY,land,btree} from './cast.js';import {act,P} from './move.js';import {post} from './real.js';
+await document.fonts.load('700 40px Fred');
+const w=540,h=960,g=new THREE.WebGLRenderer({preserveDrawingBuffer:true});g.setSize(w,h,false);g.shadowMap.enabled=true;g.shadowMap.type=THREE.PCFSoftShadowMap;g.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(g.domElement);
+const s=new THREE.Scene();light(s,DAY);land(s);btree(s,-3,-5);btree(s,3.3,-6);const a=avatar(s,{z:.8,shirt:'#2f9bd8'}),cam=new THREE.PerspectiveCamera(42,w/h,.1,120);cam.position.set(0,1.9,6.4);cam.lookAt(0,1.75,.8);
+const one=new URLSearchParams(location.search).get('pose'),names=one?[one]:Object.keys(P),keys=[[0,'idle'],...names.map((n,i)=>[.6+i*1.4,n])],end=.6+names.length*1.4,draw=post(g,w,h),H=document.querySelector('h1');
+window.names=names;window.show=t=>{t%=end;act(a,t,keys,{});H.textContent=t<.6?'idle':names[Math.floor((t-.6)/1.4)];draw(s,cam,5.6)};window.ready=true;
+if(!new URLSearchParams(location.search).has('still'))requestAnimationFrame(function f(ms){show(ms/1000);requestAnimationFrame(f)});
+</script>
