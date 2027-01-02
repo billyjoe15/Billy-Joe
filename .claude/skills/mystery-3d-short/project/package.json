@@ -1,0 +1,19 @@
+{
+  "name": "mystery-3d-short",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "tsc --noEmit", "render": "node scripts/render.mjs" },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.4",
+    "@remotion/bundler": "4.0.553",
+    "@remotion/renderer": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "postprocessing": "6.39.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553",
+    "three": "0.188.0"
+  },
+  "devDependencies": { "@types/react": "19.3.4", "@types/three": "0.188.0", "typescript": "5.9.3" }
+}
