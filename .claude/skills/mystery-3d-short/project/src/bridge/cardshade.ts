@@ -7,7 +7,7 @@
 // preset gradient, and the preset tint (measured on WHITE heads) is applied at TINT_K so peach skin stays clean
 // (lighting.md 9.1 note: golden ~[1, .88, .76], day ~[1, .97, .96] for peach skin).
 import * as THREE from "three";
-import { LFB, CHAR } from "./shade";
+import { LFB, CHAR, LAMP, LAMP_DECL } from "./shade";
 import { REAL, DIAL } from "./look";
 
 export const GRAD_K = 5.5;   // head: preset charGrad x5.5, capped at .4 linear: ~14 % on screen after the grade /
@@ -64,10 +64,11 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   #endif
 }
 #endif
+outgoingLight = outgoingLight * uCardAmb + diffuseColor.rgb * lampLight( -vViewPosition, vec3( 0.0, 0.0, 1.0 ), 0.5 );
 `;
 
 const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint;"
-  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;";
+  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;\n" + LAMP_DECL;
 /** card-only constants (not per light): gradient share, tint share, overall gain (calibrated: faces ~.93 V) */
 export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 } }; // uPx = render height / 1920 (set per draw in cast.ts)
 
@@ -75,7 +76,7 @@ export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, 
 export function cardShade(m: THREE.MeshLambertMaterial) {
   m.emissive.set(0x000000); m.emissiveIntensity = 0; m.emissiveMap = null;
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, CHAR, CARD_K);
+    Object.assign(sh.uniforms, CHAR, CARD_K, LAMP);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)

@@ -29,7 +29,7 @@ Based on [claude-animated-shorts](https://github.com/mromidev/claude-animated-sh
    | `world.ts` | the set: ground, buildings, props; delete the bridge and river if unused |
    | `cast.ts` | who stands where per shot (`stage()`), using `person()` |
    | `toon.ts` | outfits and faces |
-   | `lights.ts` | time of day; add a `night` preset here, and in `grade.ts`, if the story needs one |
+   | `lights.ts` | time of day; add a `night` preset here, and in `grade.ts`, if the story needs one. Street lamps and lit windows: set `LAMP` from `shade.ts` each frame (up to 4, view-space position and colour) and lower `uCardAmb` so the characters darken too |
 
    Keep `look.ts`, `shade.ts`, `cardshade.ts`, `ink.ts`, `lensblur.ts` and `Bridge.tsx` as they are: they are the look.
 5. **Stills:** `node scripts/render.mjs stills out/s_ 30,90,200`, at least one per shot. Fix what looks wrong, then repeat.

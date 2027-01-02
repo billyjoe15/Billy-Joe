@@ -11,6 +11,19 @@ export const TONE = {
   uBounce: { value: new THREE.Vector3() }, // warm bounce on shaded faces turned to the camera (golden only; day = 0)
   uSat: { value: 1 }, // world albedo saturation around its luminance (characters are not twoTone, so unaffected)
 };
+/** lamps (street lamps, windows) for night and interiors: VIEW-space position, colour x strength; black = off.
+ *  uCardAmb darkens the character cards at night (1 = day). Set all three every frame. */
+export const LAMPS = 4;
+export const LAMP = {
+  uLampP: { value: Array.from({ length: LAMPS }, () => new THREE.Vector3()) }, uLampC: { value: Array.from({ length: LAMPS }, () => new THREE.Vector3()) },
+  uCardAmb: { value: new THREE.Vector3(1, 1, 1) },
+};
+export const LAMP_DECL = `uniform vec3 uLampP[${LAMPS}]; uniform vec3 uLampC[${LAMPS}]; uniform vec3 uCardAmb;
+vec3 lampLight( vec3 P, vec3 N, float wrap ) {
+  vec3 sum = vec3( 0.0 );
+  for ( int i = 0; i < ${LAMPS}; i++ ) { vec3 L = uLampP[ i ] - P; float d2 = dot( L, L ); sum += uLampC[ i ] * max( ( dot( N, L ) / sqrt( d2 ) + wrap ) / ( 1.0 + wrap ), 0.0 ) / ( 1.0 + d2 * 0.12 ); }
+  return sum;
+}`;
 /** character-card uniforms (lighting.md 9.2 cardShade); world.ts keeps them in sync with LIGHTS for cardshade.ts */
 export const CHAR = {
   uCharTint: { value: new THREE.Vector3(1, 0.94, 0.92) }, uCharShade: { value: 0.86 }, uGrad: { value: 0.07 },
@@ -48,7 +61,7 @@ const DAYLIGHT = /* glsl */ `
   vec3 skyL = ( uShadeCol + uShadeLift ) * ${DIAL.sky.toFixed(3)};
   vec3 amb = mix( mix( uLitCol * 0.16, skyL, 0.45 ), skyL * 1.15, up );
   vec3 alb = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat * ${DIAL.sat.toFixed(3)} ), 0.0 );
-  reflectedLight.directDiffuse = alb * ( uLitCol * ${DIAL.sun.toFixed(3)} * ndl * sunVis + amb );
+  reflectedLight.directDiffuse = alb * ( uLitCol * ${DIAL.sun.toFixed(3)} * ndl * sunVis + amb + lampLight( -vViewPosition, geometryNormal, 0.15 ) );
   reflectedLight.indirectDiffuse = vec3( 0.0 );
 }
 #endif
@@ -70,12 +83,12 @@ const TWO_TONE = /* glsl */ `
 }
 #endif
 `;
-const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat;";
+const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat;\n" + LAMP_DECL;
 
 /** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
 export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TONE);
+    Object.assign(sh.uniforms, TONE, LAMP);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
